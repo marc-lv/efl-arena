@@ -220,16 +220,16 @@ function optionsHTML(selected){return '<option value="">Sélectionner...</option
   const groupSizeField = document.getElementById('groupSizeField');
   const qualField = document.getElementById('qualField');
 
-  function updateGroupFields() {
-    const type = typeSelect.value;
-    const showGroups = type !== 'Championnat';
+  if (!typeSelect || !groupSizeField || !qualField) return;
 
-    groupSizeField.style.display = showGroups ? '' : 'none';
-    qualField.style.display = showGroups ? '' : 'none';
+  function updateGroupFields() {
+    const showGroups = typeSelect.value !== 'Championnat';
+
+    groupSizeField.hidden = !showGroups;
+    qualField.hidden = !showGroups;
   }
 
   typeSelect.addEventListener('change', updateGroupFields);
-
   updateGroupFields();
 })();document.getElementById('compForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentSession){alert('Connecte-toi pour continuer.');showAuth();return}if(!(await isAdmin())){alert('Seul un administrateur peut créer une compétition.');return}const type=document.getElementById('cType').value,format=document.getElementById('cFormat').value;const c={id:id(),userId:currentSession.user.id,name:document.getElementById('cName').value.trim(),type,format,max:+document.getElementById('cMax').value||100,date:document.getElementById('cDate').value,interval:+document.getElementById('cInterval').value||3,qual:+document.getElementById('cQual').value,groupSize:+document.getElementById('cGroupSize').value||4,paid:document.getElementById('cPaid').value,fee:+document.getElementById('cFee').value||0,payMethod:document.getElementById('cPayMethod').value,payNumber:document.getElementById('cPayNumber').value.trim(),payName:document.getElementById('cPayName').value.trim(),reward:document.getElementById('cReward').value,prize:+document.getElementById('cPrize').value||0,rules:document.getElementById('cRules').value,status:'Inscriptions ouvertes',generated:false,created:new Date().toISOString()};if(!c.name)return;db.competitions.unshift(c);e.target.reset();save();go('competitions')});
 document.getElementById('pLogo').addEventListener('change',e=>{const f=e.target.files[0],box=document.getElementById('logoPreview');if(!f){box.innerHTML='';return}if(!f.type.startsWith('image/')){box.textContent='Choisis un fichier image.';return}const url=URL.createObjectURL(f);box.innerHTML=`Aperçu du logo : <br><img src="${url}" alt="Aperçu du logo" style="max-width:120px;max-height:100px;object-fit:contain;border:1px solid #354456;border-radius:6px;margin-top:6px">`});
